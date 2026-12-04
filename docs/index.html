@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>EventHedge — Solana Perps × Prediction Market Liquidation Shield</title>
+<style>
+  :root { --bg:#f8f9fa; --surface:#ffffff; --border:#dadce0; --soft:#e8eaed; --text:#202124; --muted:#5f6368; --blue:#1a73e8; --blue-bg:#e8f0fe; --blue-ink:#1967d2; --red:#d93025; --red-bg:#fce8e6; --red-ink:#c5221f; --green:#1e8e3e; --green-bg:#e6f4ea; --green-ink:#137333; --amber-bg:#fef7e0; --amber-ink:#b06000; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Google Sans",Roboto,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:10; }
+  .head { max-width:1180px; margin:0 auto; padding:14px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .dot { width:10px; height:10px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px var(--blue-bg); }
+  h1 { margin:0; font-size:1.22rem; font-weight:600; }
+  .sub { color:var(--muted); font-size:0.81rem; }
+  .chip { display:inline-flex; align-items:center; padding:5px 12px; border-radius:999px; font-size:0.74rem; font-weight:600; background:var(--blue-bg); color:var(--blue-ink); }
+  .wrap { max-width:1180px; margin:0 auto; padding:22px 20px 56px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  button { background:var(--surface); color:var(--text); border:1px solid var(--border); padding:8px 14px; border-radius:999px; font-size:0.82rem; font-weight:500; cursor:pointer; }
+  button:hover { background:#f1f3f4; }
+  button.active, button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  .panel { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:12px; margin:14px 0; }
+  .card { background:var(--bg); border:1px solid var(--soft); border-radius:10px; padding:13px 15px; }
+  .k { font-size:0.71rem; color:var(--muted); text-transform:uppercase; font-weight:600; letter-spacing:0.02em; }
+  .v { font-size:1.12rem; font-weight:600; margin-top:4px; }
+  .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:0.72rem; font-weight:600; white-space:nowrap; }
+  .BALANCED_RISK { background:var(--green-bg); color:var(--green-ink); }
+  .ELEVATED_LIQ_RISK { background:var(--amber-bg); color:var(--amber-ink); }
+  .CROWDED_LONG_DOWNSIDE_ALERT, .CROWDED_SHORT_UPSIDE_ALERT { background:var(--red-bg); color:var(--red-ink); }
+  .tpill { display:inline-block; background:var(--bg); border:1px solid var(--soft); border-radius:6px; padding:2px 7px; font-size:0.73rem; margin:2px 4px 2px 0; color:#3c4043; white-space:nowrap; }
+  .inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:12px 0; padding:14px; background:var(--bg); border-radius:10px; border:1px solid var(--soft); }
+  .inputs label { display:flex; flex-direction:column; gap:5px; font-size:0.74rem; color:var(--muted); font-weight:600; }
+  .inputs input, .inputs select { padding:8px 10px; border:1px solid var(--border); border-radius:8px; font-size:0.9rem; background:#fff; color:var(--text); }
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; min-width:820px; }
+  th, td { text-align:left; padding:11px 12px; border-bottom:1px solid var(--soft); font-size:0.83rem; vertical-align:top; }
+  th { font-size:0.71rem; color:var(--muted); text-transform:uppercase; background:var(--bg); }
+  .mono { font-family:"Roboto Mono",ui-monospace,monospace; font-size:0.76rem; color:#3c4043; }
+  .nowrap { white-space:nowrap; }
+  .wf { margin-top:14px; padding:14px 16px; background:var(--bg); border:1px solid var(--soft); border-radius:10px; }
+  .wf-row { display:grid; grid-template-columns:190px 1fr 95px; align-items:center; gap:10px; margin:8px 0; font-size:0.82rem; }
+  .wf-track { background:#e8eaed; border-radius:6px; height:14px; overflow:hidden; }
+  .wf-fill { height:100%; border-radius:6px; }
+  footer { margin-top:24px; padding-top:14px; border-top:1px solid var(--border); display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; font-size:0.78rem; color:var(--muted); }
+  a { color:var(--blue); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="brand"><span class="dot"></span><h1>EventHedge</h1><span class="sub">Phoenix / Solflare Perps × Prediction Market Liquidation Shield</span></div>
+    <span class="chip" id="topBadge">Loading live Solana state…</span>
+  </div>
+</header>
+<main class="wrap">
+  <div class="bar">
+    <button id="tabMatrix" class="active" onclick="setTab('matrix')">Live Perps × Prediction Matrix</button>
+    <button id="tabBuilder" onclick="setTab('builder')">Interactive Hedge Builder</button>
+    <button id="tabWallet" onclick="setTab('wallet')">Live Phoenix Wallet Inspector</button>
+    <button class="primary" onclick="exportAudit()">Export Risk Audit JSON</button>
+  </div>
+  <section class="panel" id="mainBox"></section>
+  <footer>
+    <div><strong>Live Data Sources:</strong> <a href="https://docs.phoenix.trade/api" target="_blank" rel="noopener">Phoenix Trade Public API</a> (Solflare Perps backend) · <a href="https://gamma-api.polymarket.com" target="_blank" rel="noopener">Polymarket</a> &amp; <a href="https://kalshi.com" target="_blank" rel="noopener">Kalshi</a> Prediction Strikes · Solana Mainnet RPC.</div>
+    <div>Solana Foundation Perps &amp; Prediction Markets Hackathon · <a href="https://github.com/Nikhilbharti284/eventhedge" target="_blank" rel="noopener">GitHub Repo</a></div>
+  </footer>
+</main>
+<script>
+let SNAP = null, TAB = "matrix";
+let FORM = { symbol: "SOL", side: "LONG", collateral: 1000, leverage: 10, holdHours: 72, coverage: 50 };
+const fmtUsd = v => "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+function setTab(t) {
+  TAB = t;
+  document.getElementById("tabMatrix").className = t === "matrix" ? "active" : "";
+  document.getElementById("tabBuilder").className = t === "builder" ? "active" : "";
+  document.getElementById("tabWallet").className = t === "wallet" ? "active" : "";
+  document.getElementById("mainBox").innerHTML = "";
+  render();
+}
+
+function applyPreset(p) {
+  if (p === "sol10") FORM = { symbol: "SOL", side: "LONG", collateral: 1000, leverage: 10, holdHours: 72, coverage: 50 };
+  if (p === "btc15") FORM = { symbol: "BTC", side: "LONG", collateral: 2500, leverage: 15, holdHours: 48, coverage: 75 };
+  if (p === "eth5s") FORM = { symbol: "ETH", side: "SHORT", collateral: 1500, leverage: 5, holdHours: 72, coverage: 40 };
+  document.getElementById("mainBox").innerHTML = "";
+  render();
+}
+
+function walkBook(levels, notional, mark) {
+  if (!levels || !levels.length || notional <= 0 || mark <= 0) return 0;
+  let rem = notional, qty = 0, cost = 0;
+  for (const [px, sz] of levels) {
+    if (px <= 0 || sz <= 0) continue;
+    const take = Math.min(rem, px * sz);
+    qty += take / px; cost += take; rem -= take;
+    if (rem <= 0) break;
+  }
+  if (qty <= 0) return 0;
+  let imp = Math.abs((cost / qty) - mark) / mark * 10000;
+  if (rem > 0) imp += (rem / notional) * 250;
+  return imp;
+}
+
+function interpProb(strikes, target, dir) {
+  const pts = (strikes || []).filter(s => s.direction === dir && s.yes_prob >= 0.005 && s.yes_prob <= 0.995).sort((a,b) => a.strike - b.strike);
+  if (!pts.length) return { prob: 0.15, strike: null, method: "fallback_prior" };
+  for (let i = 0; i < pts.length; i++) {
+    if (pts[i].strike === target) return { prob: pts[i].yes_prob, strike: pts[i], method: "exact_strike" };
+    if (i > 0 && pts[i-1].strike < target && target < pts[i].strike) {
+      const w = (target - pts[i-1].strike) / (pts[i].strike - pts[i-1].strike);
+      const nearest = Math.abs(pts[i].strike - target) < Math.abs(pts[i-1].strike - target) ? pts[i] : pts[i-1];
+      return { prob: pts[i-1].yes_prob + w * (pts[i].yes_prob - pts[i-1].yes_prob), strike: nearest, method: "linear_bracket" };
+    }
+  }
+  const nearest = pts.reduce((a,b) => Math.abs(b.strike - target) < Math.abs(a.strike - target) ? b : a);
+  return { prob: nearest.yes_prob, strike: nearest, method: "nearest_active_strike" };
+}
+
+function calcEngine(mkt, f) {
+  const col = Math.max(10, Number(f.collateral) || 1000);
+  const lev = Math.min(25, Math.max(1, Number(f.leverage) || 10));
+  const hrs = Math.max(0, Number(f.holdHours) || 0);
+  const cov = Math.min(100, Math.max(0, Number(f.coverage) || 0)) / 100;
+  const mark = mkt.mark_price;
+  const notional = col * lev;
+  const entryFee = notional * mkt.taker_fee;
+  const fundCost = notional * mkt.hourly_funding_rate * hrs * (f.side === "LONG" ? 1 : -1);
+  const effCol = col - entryFee - fundCost;
+  const buf = effCol - (notional * mkt.maintenance_margin_rate);
+  const liqDist = buf <= 0 ? 0 : (buf / notional) * 100;
+  const liqPx = buf <= 0 ? mark : (f.side === "LONG" ? Math.max(0.01, mark * (1 - buf / notional)) : mark * (1 + buf / notional));
+  const levels = f.side === "LONG" ? mkt.asks_top15 : mkt.bids_top15;
+  const impBps = walkBook(levels, notional, mark);
+  const dir = f.side === "LONG" ? "down" : "up";
+  const pInfo = interpProb(mkt.prediction_strikes, liqPx, dir);
+  const pLiq = pInfo.prob;
+  const contracts = (pLiq >= 0.95 || cov === 0) ? 0 : (col * cov) / (1 - pLiq);
+  const spend = Math.floor((contracts * pLiq) * 100) / 100;
+  const netLiq = -col - spend + contracts;
+  const apr = mkt.hourly_funding_rate * 24 * 365 * 100;
+  let regime = "BALANCED_RISK";
+  if (pLiq >= 0.35 && f.side === "LONG" && mkt.hourly_funding_rate > 0) regime = "CROWDED_LONG_DOWNSIDE_ALERT";
+  else if (pLiq >= 0.35 && f.side === "SHORT" && mkt.hourly_funding_rate < 0) regime = "CROWDED_SHORT_UPSIDE_ALERT";
+  else if (pLiq >= 0.25 || liqDist <= 8) regime = "ELEVATED_LIQ_RISK";
+  return { col, lev, notional, mark, liqPx, liqDist, entryFee, fundCost, apr, impBps, pLiq, pInfo, contracts, spend, netLiq, regime };
+}
+
+function render() {
+  if (!SNAP) return;
+  const box = document.getElementById("mainBox");
+  if (TAB === "matrix") {
+    const rows = SNAP.markets.map(m => {
+      const r = m.default_engine_result;
+      const c = r.matched_prediction_contract;
+      return `<tr>
+        <td><strong>${m.symbol}-PERP</strong><div class="sub">Phoenix / Solflare</div>
+          <div class="mono nowrap"><a href="https://solscan.io/account/${m.market_pubkey}" target="_blank" rel="noopener">Solscan ${m.market_pubkey.slice(0,8)}… ↗</a></div></td>
+        <td class="nowrap"><strong>${fmtUsd(m.mark_price)}</strong><div class="sub">Oracle: ${fmtUsd(m.oracle_price)}</div></td>
+        <td class="nowrap"><strong>${r.funding_apr_pct}% APR</strong><div class="sub">24h Vol: ${fmtUsd(m.day_volume_usd)}</div></td>
+        <td class="nowrap"><strong>${fmtUsd(r.liquidation_price)}</strong><div class="sub">Dist: ${r.liq_distance_pct}% · ${r.orderbook_impact_bps} bps</div></td>
+        <td><strong>${r.implied_liq_prob_pct}%</strong><div class="sub">${c ? `<a href="${c.url}" target="_blank" rel="noopener">${c.venue}: ${c.title} ↗</a>` : "Prior"}</div>
+          <span class="tpill">${m.prediction_strikes.length} live strikes</span><span class="tpill">RPC ${m.onchain_verified ? "Verified" : "Unverified"}</span></td>
+        <td class="nowrap"><strong>${fmtUsd(r.hedge_spend_usd)}</strong><div class="sub">Cuts loss to ${fmtUsd(r.net_hedged_liq_pnl_usd)}</div></td>
+        <td><span class="badge ${r.risk_regime}">${r.risk_regime}</span></td>
+      </tr>`;
+    }).join("");
+    box.innerHTML = `<div class="k">LIVE PHOENIX TRADE ORDERBOOKS + PREDICTION STRIKE LADDERS (10x LONG $1,000 BASELINE)</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Cross-Market Perp Liquidation Risk &amp; Binary Hedge Matrix</h2><div class="table-wrap"><table><thead><tr><th>Solana Perp Market</th><th>Mark / Oracle</th><th>Funding &amp; Vol</th><th>10x Liq &amp; Impact</th><th>Implied Liq Prob (Live Strikes)</th><th>50% Binary Hedge</th><th>Risk Regime</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    return;
+  }
+
+  if (TAB === "builder") {
+    if (!document.getElementById("buildOut")) {
+      box.innerHTML = `<div class="k">SOLFLARE / PHOENIX ISOLATED PERP HEDGE SIMULATOR (1-TO-1 PYTHON ENGINE PARITY)</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Size a Prediction-Market Shield for Your Perp Position</h2>
+      <div class="bar" style="margin-bottom:10px;">
+        <button onclick="applyPreset('sol10')">Preset: 10x Long SOL (Event Shield)</button>
+        <button onclick="applyPreset('btc15')">Preset: 15x Long BTC (High Lev)</button>
+        <button onclick="applyPreset('eth5s')">Preset: 5x Short ETH (Balanced)</button>
+      </div>
+      <div class="inputs">
+        <label>Market<select onchange="FORM.symbol=this.value;renderBuildOut()"><option value="SOL" ${FORM.symbol==="SOL"?"selected":""}>SOL-PERP</option><option value="BTC" ${FORM.symbol==="BTC"?"selected":""}>BTC-PERP</option><option value="ETH" ${FORM.symbol==="ETH"?"selected":""}>ETH-PERP</option></select></label>
+        <label>Side<select onchange="FORM.side=this.value;renderBuildOut()"><option value="LONG" ${FORM.side==="LONG"?"selected":""}>LONG</option><option value="SHORT" ${FORM.side==="SHORT"?"selected":""}>SHORT</option></select></label>
+        <label>Collateral ($)<input type="number" min="50" step="100" value="${FORM.collateral}" oninput="FORM.collateral=this.value;renderBuildOut()" /></label>
+        <label>Leverage (1-25x)<input type="number" min="1" max="25" step="1" value="${FORM.leverage}" oninput="FORM.leverage=this.value;renderBuildOut()" /></label>
+        <label>Hold Window (hrs)<input type="number" min="0" step="12" value="${FORM.holdHours}" oninput="FORM.holdHours=this.value;renderBuildOut()" /></label>
+        <label>Target Protection (%)<input type="number" min="0" max="100" step="10" value="${FORM.coverage}" oninput="FORM.coverage=this.value;renderBuildOut()" /></label>
+      </div><div id="buildOut"></div>`;
+    }
+    renderBuildOut();
+    return;
+  }
+
+  box.innerHTML = `<div class="k">LIVE SOLANA WALLET POSITION INSPECTOR · GET /v1/users/{pubkey}/positions</div><h2 style="margin:4px 0 8px;font-size:1.05rem;">Inspect Any Phoenix / Solflare Trader Wallet Live</h2>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;">
+      <input id="walletIn" type="text" placeholder="Paste Solana wallet pubkey (Base58)…" style="flex:1;min-width:260px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;font-size:0.88rem;" />
+      <button class="primary" onclick="inspectWallet()">Query Live Phoenix API</button>
+      <button onclick="loadDemoWallet()">Load Sample 10x SOL Position</button>
+    </div>
+    <div id="walletOut" class="sub">Queries <code>https://perp-api.phoenix.trade/v1/users/{pubkey}/positions</code> directly from your browser (zero API key, zero signing).</div>`;
+}
+
+function renderBuildOut() {
+  const mkt = SNAP.markets.find(x => x.symbol === FORM.symbol) || SNAP.markets[0];
+  const r = calcEngine(mkt, FORM);
+  const c = r.pInfo.strike;
+  const maxBar = Math.max(r.col, r.contracts, 1);
+  const wUnhedged = Math.min(100, (r.col / maxBar) * 100);
+  const wPayout = Math.min(100, (r.contracts / maxBar) * 100);
+  const wNet = Math.min(100, (Math.abs(r.netLiq) / maxBar) * 100);
+  document.getElementById("buildOut").innerHTML = `
+    <div class="grid">
+      <div class="card"><div class="k">Risk Regime</div><div class="v"><span class="badge ${r.regime}">${r.regime}</span></div><div class="sub">Notional: ${fmtUsd(r.notional)}</div></div>
+      <div class="card"><div class="k">Isolated Liq Price</div><div class="v">${fmtUsd(r.liqPx)}</div><div class="sub">${r.liqDist.toFixed(2)}% from ${fmtUsd(r.mark)} · ${r.impBps.toFixed(2)} bps L2</div></div>
+      <div class="card"><div class="k">Implied Liq Probability</div><div class="v">${(r.pLiq*100).toFixed(2)}%</div><div class="sub">${c ? `${c.venue}: ${c.title}` : r.pInfo.method}</div></div>
+      <div class="card"><div class="k">Binary Hedge Cost</div><div class="v">${fmtUsd(r.spend)}</div><div class="sub">${((r.spend/r.col)*100).toFixed(1)}% of collateral · Payout ${fmtUsd(r.contracts)}</div></div>
+    </div>
+    <div class="wf">
+      <div class="k">LIQUIDATION EVENT PAYOFF WATERFALL (UNHEDGED VS. EVENT-HEDGED)</div>
+      <div class="wf-row"><span>Unhedged Perp Loss</span><div class="wf-track"><div class="wf-fill" style="width:${wUnhedged}%;background:var(--red);"></div></div><strong class="mono">-${fmtUsd(r.col)}</strong></div>
+      <div class="wf-row"><span>Binary Hedge Payout</span><div class="wf-track"><div class="wf-fill" style="width:${wPayout}%;background:var(--green);"></div></div><strong class="mono">+${fmtUsd(r.contracts)}</strong></div>
+      <div class="wf-row"><span>Net Hedged Loss</span><div class="wf-track"><div class="wf-fill" style="width:${wNet}%;background:var(--blue);"></div></div><strong class="mono">${fmtUsd(r.netLiq)}</strong></div>
+      <div class="sub" style="margin-top:8px;">Phoenix Fees &amp; Carry: Entry fee <strong>${fmtUsd(r.entryFee)}</strong> (${(mkt.taker_fee*10000).toFixed(1)} bps) · Projected ${FORM.holdHours}h funding <strong>${fmtUsd(r.fundCost)}</strong> (${r.apr.toFixed(2)}% APR).</div>
+    </div>`;
+}
+
+async function inspectWallet() {
+  const pk = (document.getElementById("walletIn").value || "").trim();
+  const out = document.getElementById("walletOut");
+  if (pk.length < 32) { out.innerHTML = "<span class='badge CROWDED_LONG_DOWNSIDE_ALERT'>Enter a valid Base58 Solana wallet address</span>"; return; }
+  out.textContent = "Querying live Phoenix Trade API…";
+  try {
+    const res = await fetch(`https://perp-api.phoenix.trade/v1/users/${encodeURIComponent(pk)}/positions`);
+    const data = await res.json();
+    const pos = Array.isArray(data) ? data : (data.positions || []);
+    if (!pos.length) {
+      out.innerHTML = `<div class="card"><strong>0 open Phoenix Perps positions found for <code>${pk.slice(0,10)}…</code></strong><div class="sub">API returned HTTP ${res.status} live. Click "Load Sample 10x SOL Position" to test the hedge calculation flow.</div></div>`;
+      return;
+    }
+    out.innerHTML = `<pre class="mono" style="background:var(--bg);padding:12px;border-radius:8px;overflow:auto;">${JSON.stringify(pos.slice(0,5), null, 2)}</pre>`;
+  } catch (e) {
+    out.innerHTML = `<div class="card">Live browser fetch notice: ${e.message}. Use the Interactive Hedge Builder tab for zero-CORS deterministic simulation.</div>`;
+  }
+}
+
+function loadDemoWallet() {
+  FORM = { symbol: "SOL", side: "LONG", collateral: 1000, leverage: 10, holdHours: 72, coverage: 50 };
+  setTab("builder");
+}
+
+function exportAudit() {
+  if (!SNAP) return;
+  const blob = new Blob([JSON.stringify({ app: "EventHedge", form: FORM, snapshot: SNAP }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "eventhedge-risk-audit.json"; a.click();
+}
+
+fetch("./snapshot.json").then(r => r.json()).then(d => {
+  SNAP = d;
+  document.getElementById("topBadge").textContent = `Solana RPC Slot ${d.rpc_slot} · ${d.captured_at_iso.slice(0,16)}Z`;
+  render();
+});
+</script>
+</body>
+</html>

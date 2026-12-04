@@ -1,0 +1,993 @@
+{
+  "project": "EventHedge",
+  "version": "1.0.0",
+  "captured_at_iso": "2026-12-04T16:03:35Z",
+  "rpc_slot": 477434072,
+  "markets": [
+    {
+      "symbol": "SOL",
+      "market_pubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
+      "onchain_verified": true,
+      "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "orderbook_slot": 477434058,
+      "mark_price": 64.33,
+      "oracle_price": 64.3,
+      "prev_day_mark_price": 68.91,
+      "open_interest_base": 37408.93,
+      "open_interest_usd": 2406516.47,
+      "day_volume_usd": 10943018.07,
+      "hourly_funding_rate": 1.24358775066e-05,
+      "taker_fee": 0.00035,
+      "maintenance_margin_rate": 0.02,
+      "bids_top15": [
+        [
+          64.34,
+          58.0
+        ],
+        [
+          64.33,
+          77.0
+        ],
+        [
+          64.32,
+          108.88
+        ],
+        [
+          64.31,
+          466.62
+        ],
+        [
+          64.3,
+          2099.79
+        ],
+        [
+          64.27,
+          3079.69
+        ],
+        [
+          64.24,
+          3084.36
+        ],
+        [
+          64.22,
+          2896.15
+        ],
+        [
+          64.2,
+          5624.33
+        ],
+        [
+          64.17,
+          10712.04
+        ],
+        [
+          64.14,
+          0.77
+        ],
+        [
+          64.12,
+          373.3
+        ],
+        [
+          64.11,
+          356.19
+        ],
+        [
+          64.1,
+          342.19
+        ],
+        [
+          64.09,
+          342.19
+        ]
+      ],
+      "asks_top15": [
+        [
+          64.35,
+          108.88
+        ],
+        [
+          64.36,
+          471.37
+        ],
+        [
+          64.37,
+          2109.54
+        ],
+        [
+          64.38,
+          19.25
+        ],
+        [
+          64.4,
+          3079.69
+        ],
+        [
+          64.43,
+          3084.36
+        ],
+        [
+          64.45,
+          2896.15
+        ],
+        [
+          64.47,
+          5624.33
+        ],
+        [
+          64.49,
+          14.0
+        ],
+        [
+          64.5,
+          10712.04
+        ],
+        [
+          64.55,
+          342.19
+        ],
+        [
+          64.56,
+          370.19
+        ],
+        [
+          64.57,
+          342.19
+        ],
+        [
+          64.58,
+          342.19
+        ],
+        [
+          64.59,
+          342.19
+        ]
+      ],
+      "prediction_strikes": [
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-20-by-december-31-2026-143-365",
+          "title": "SOL \u2193 20 (2026)",
+          "strike": 20.0,
+          "direction": "down",
+          "yes_prob": 0.015,
+          "volume_usd": 294695.7,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-30-by-december-31-2026-from-june-8-181",
+          "title": "SOL \u2193 30 (2026)",
+          "strike": 30.0,
+          "direction": "down",
+          "yes_prob": 0.0615,
+          "volume_usd": 129836.42,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-40-by-december-31-2026-343-482",
+          "title": "SOL \u2193 40 (2026)",
+          "strike": 40.0,
+          "direction": "down",
+          "yes_prob": 0.126,
+          "volume_usd": 336742.27,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-50-by-december-31-2026-from-june-8",
+          "title": "SOL \u2193 50 (2026)",
+          "strike": 50.0,
+          "direction": "down",
+          "yes_prob": 0.3205,
+          "volume_usd": 260857.44,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-60-by-december-31-2026-249-524",
+          "title": "SOL \u2193 60 (2026)",
+          "strike": 60.0,
+          "direction": "down",
+          "yes_prob": 0.6835,
+          "volume_usd": 330904.75,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-140-by-december-31-2026-from-june-8",
+          "title": "SOL \u2191 140 (2026)",
+          "strike": 140.0,
+          "direction": "up",
+          "yes_prob": 0.018,
+          "volume_usd": 159386.87,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-160-by-december-31-2026",
+          "title": "SOL \u2191 160 (2026)",
+          "strike": 160.0,
+          "direction": "up",
+          "yes_prob": 0.011,
+          "volume_usd": 221571.34,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-180-by-december-31-2026",
+          "title": "SOL \u2191 180 (2026)",
+          "strike": 180.0,
+          "direction": "up",
+          "yes_prob": 0.008,
+          "volume_usd": 189475.11,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-200-by-december-31-2026",
+          "title": "SOL \u2191 200 (2026)",
+          "strike": 200.0,
+          "direction": "up",
+          "yes_prob": 0.0065,
+          "volume_usd": 107956.87,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-220-by-december-31-2026",
+          "title": "SOL \u2191 220 (2026)",
+          "strike": 220.0,
+          "direction": "up",
+          "yes_prob": 0.008,
+          "volume_usd": 41617.86,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-240-by-december-31-2026",
+          "title": "SOL \u2191 240 (2026)",
+          "strike": 240.0,
+          "direction": "up",
+          "yes_prob": 0.008,
+          "volume_usd": 85330.6,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-260-by-december-31-2026",
+          "title": "SOL \u2191 260 (2026)",
+          "strike": 260.0,
+          "direction": "up",
+          "yes_prob": 0.0065,
+          "volume_usd": 35561.01,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        }
+      ],
+      "default_engine_result": {
+        "symbol": "SOL",
+        "side": "LONG",
+        "collateral_usd": "1000.00",
+        "leverage": "10.00",
+        "notional_usd": "10000.00",
+        "mark_price": "64.33",
+        "liquidation_price": "59.26",
+        "liq_distance_pct": "7.88",
+        "entry_fee_usd": "3.50",
+        "projected_funding_usd": "8.95",
+        "funding_apr_pct": "10.89",
+        "orderbook_impact_bps": "3.57",
+        "implied_liq_prob_pct": "65.68",
+        "prob_method": "linear_bracket",
+        "matched_prediction_contract": {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-60-by-december-31-2026-249-524",
+          "title": "SOL \u2193 60 (2026)",
+          "strike": 60.0,
+          "direction": "down",
+          "yes_prob": 0.6835,
+          "volume_usd": 330904.75,
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        "hedge_coverage_pct": "50.00",
+        "hedge_spend_usd": "956.87",
+        "hedge_payout_if_liq_usd": "1456.88",
+        "hedge_cost_pct_collateral": "95.69",
+        "unhedged_liq_pnl_usd": "-1000.00",
+        "net_hedged_liq_pnl_usd": "-500.00",
+        "risk_regime": "CROWDED_LONG_DOWNSIDE_ALERT"
+      }
+    },
+    {
+      "symbol": "BTC",
+      "market_pubkey": "AXFz1MuzMUBHi5UKJuK3FDCQ73o3rSzubGU2mPr4LLU7",
+      "onchain_verified": true,
+      "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "orderbook_slot": 477434065,
+      "mark_price": 51197.0,
+      "oracle_price": 51211.0,
+      "prev_day_mark_price": 54866.0,
+      "open_interest_base": 112.6584,
+      "open_interest_usd": 5767772.1,
+      "day_volume_usd": 34874923.71,
+      "hourly_funding_rate": 1.25007324648e-05,
+      "taker_fee": 0.00035,
+      "maintenance_margin_rate": 0.0125,
+      "bids_top15": [
+        [
+          51192.0,
+          0.1148
+        ],
+        [
+          51188.0,
+          0.005
+        ],
+        [
+          51186.0,
+          0.4395
+        ],
+        [
+          51182.0,
+          0.02
+        ],
+        [
+          51180.0,
+          1.0657
+        ],
+        [
+          51176.0,
+          0.08
+        ],
+        [
+          51174.0,
+          2.2732
+        ],
+        [
+          51167.0,
+          3.3796
+        ],
+        [
+          51164.0,
+          0.16
+        ],
+        [
+          51156.0,
+          3.7508
+        ],
+        [
+          51145.0,
+          6.219
+        ],
+        [
+          51129.0,
+          14.9861
+        ],
+        [
+          51122.0,
+          13.1668
+        ],
+        [
+          51016.0,
+          0.012
+        ],
+        [
+          50964.0,
+          0.035
+        ]
+      ],
+      "asks_top15": [
+        [
+          51201.0,
+          0.005
+        ],
+        [
+          51203.0,
+          0.1148
+        ],
+        [
+          51207.0,
+          0.02
+        ],
+        [
+          51209.0,
+          0.4395
+        ],
+        [
+          51213.0,
+          0.08
+        ],
+        [
+          51215.0,
+          1.0657
+        ],
+        [
+          51221.0,
+          2.3318
+        ],
+        [
+          51225.0,
+          0.16
+        ],
+        [
+          51228.0,
+          3.3796
+        ],
+        [
+          51239.0,
+          4.5322
+        ],
+        [
+          51250.0,
+          6.219
+        ],
+        [
+          51266.0,
+          14.9861
+        ],
+        [
+          51273.0,
+          13.1668
+        ],
+        [
+          51323.0,
+          0.012
+        ],
+        [
+          51335.0,
+          0.0391
+        ]
+      ],
+      "prediction_strikes": [
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-5000-by-december-31-2026-jy3n-991-141-345-117-196-482-674-487-176-555",
+          "title": "BTC \u2193 5,000 (2026)",
+          "strike": 5000.0,
+          "direction": "down",
+          "yes_prob": 0.008,
+          "volume_usd": 980349.2,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-10000-by-december-31-2026-888-644-567-258-946-853-325-494-356-991",
+          "title": "BTC \u2193 10,000 (2026)",
+          "strike": 10000.0,
+          "direction": "down",
+          "yes_prob": 0.0085,
+          "volume_usd": 1099841.04,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-15000-by-december-31-2026-416-954-417-853-885-363-335-458-585-275-615-269-479-379-516-218-918-374-598-429-212",
+          "title": "BTC \u2193 15,000 (2026)",
+          "strike": 15000.0,
+          "direction": "down",
+          "yes_prob": 0.0155,
+          "volume_usd": 5286720.76,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-20000-by-december-31-2026-121-885-178-397-354-236-731-159-857",
+          "title": "BTC \u2193 20,000 (2026)",
+          "strike": 20000.0,
+          "direction": "down",
+          "yes_prob": 0.0255,
+          "volume_usd": 857649.8,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-25000-by-december-31-2026-948-243-253-666-115-787-981-282-573-719-186-417-762-754-486-851-278-145-417-178-244",
+          "title": "BTC \u2193 25,000 (2026)",
+          "strike": 25000.0,
+          "direction": "down",
+          "yes_prob": 0.0375,
+          "volume_usd": 1920386.19,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-30000-by-december-31-2026-971-191-116-343-999-758-299-813-237",
+          "title": "BTC \u2193 30,000 (2026)",
+          "strike": 30000.0,
+          "direction": "down",
+          "yes_prob": 0.0615,
+          "volume_usd": 1479242.04,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-35000-by-december-31-2026-744-877-748-219-467-465-646-211-122-947-537-552-555-361-972-954-635-887-657-996-643",
+          "title": "BTC \u2193 35,000 (2026)",
+          "strike": 35000.0,
+          "direction": "down",
+          "yes_prob": 0.1115,
+          "volume_usd": 4718949.06,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-40000-by-december-31-2026-593-522-842-874-931-776-991-167-531-959",
+          "title": "BTC \u2193 40,000 (2026)",
+          "strike": 40000.0,
+          "direction": "down",
+          "yes_prob": 0.2415,
+          "volume_usd": 4565658.61,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+          "title": "BTC \u2193 45,000 (2026)",
+          "strike": 45000.0,
+          "direction": "down",
+          "yes_prob": 0.4565,
+          "volume_usd": 13055879.84,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-50000-by-december-31-2026-454-325-222-878-949-487-451-853-523-111",
+          "title": "BTC \u2193 50,000 (2026)",
+          "strike": 50000.0,
+          "direction": "down",
+          "yes_prob": 0.852,
+          "volume_usd": 10945372.62,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-reach-90000-by-december-31-2026-113-862-581-343",
+          "title": "BTC \u2191 90,000 (2026)",
+          "strike": 90000.0,
+          "direction": "up",
+          "yes_prob": 0.0145,
+          "volume_usd": 4357824.31,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-reach-95000-by-december-31-2026-from-june-8",
+          "title": "BTC \u2191 95,000 (2026)",
+          "strike": 95000.0,
+          "direction": "up",
+          "yes_prob": 0.0135,
+          "volume_usd": 1713740.48,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-reach-100000-by-december-31-2026-571-361-361",
+          "title": "BTC \u2191 100,000 (2026)",
+          "strike": 100000.0,
+          "direction": "up",
+          "yes_prob": 0.0085,
+          "volume_usd": 5016090.28,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-reach-110000-by-december-31-2026-658-339-969",
+          "title": "BTC \u2191 110,000 (2026)",
+          "strike": 110000.0,
+          "direction": "up",
+          "yes_prob": 0.0055,
+          "volume_usd": 2616773.62,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-reach-120000-by-december-31-2026-625-425-562",
+          "title": "BTC \u2191 120,000 (2026)",
+          "strike": 120000.0,
+          "direction": "up",
+          "yes_prob": 0.0075,
+          "volume_usd": 2791039.66,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48899.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,900 or above)",
+          "strike": 48900.0,
+          "direction": "up",
+          "yes_prob": 0.905,
+          "volume_usd": 6596.12,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48799.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,800 or above)",
+          "strike": 48800.0,
+          "direction": "up",
+          "yes_prob": 0.905,
+          "volume_usd": 5822.75,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48699.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,700 or above)",
+          "strike": 48700.0,
+          "direction": "up",
+          "yes_prob": 0.915,
+          "volume_usd": 6179.18,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48599.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,600 or above)",
+          "strike": 48600.0,
+          "direction": "up",
+          "yes_prob": 0.925,
+          "volume_usd": 3504.65,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48499.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,500 or above)",
+          "strike": 48500.0,
+          "direction": "up",
+          "yes_prob": 0.925,
+          "volume_usd": 5381.33,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        },
+        {
+          "venue": "Kalshi (DFlow Solana)",
+          "ticker": "KXBTCD-26DEC0417-T48399.99",
+          "title": "Bitcoin price on Dec 4, 2026? ($48,400 or above)",
+          "strike": 48400.0,
+          "direction": "up",
+          "yes_prob": 0.935,
+          "volume_usd": 1608.26,
+          "url": "https://kalshi.com/markets/kxbtcd"
+        }
+      ],
+      "default_engine_result": {
+        "symbol": "BTC",
+        "side": "LONG",
+        "collateral_usd": "1000.00",
+        "leverage": "10.00",
+        "notional_usd": "10000.00",
+        "mark_price": "51197.00",
+        "liquidation_price": "46781.26",
+        "liq_distance_pct": "8.62",
+        "entry_fee_usd": "3.50",
+        "projected_funding_usd": "9.00",
+        "funding_apr_pct": "10.95",
+        "orderbook_impact_bps": "1.57",
+        "implied_liq_prob_pct": "59.74",
+        "prob_method": "linear_bracket",
+        "matched_prediction_contract": {
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+          "title": "BTC \u2193 45,000 (2026)",
+          "strike": 45000.0,
+          "direction": "down",
+          "yes_prob": 0.4565,
+          "volume_usd": 13055879.84,
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
+        },
+        "hedge_coverage_pct": "50.00",
+        "hedge_spend_usd": "741.92",
+        "hedge_payout_if_liq_usd": "1241.93",
+        "hedge_cost_pct_collateral": "74.19",
+        "unhedged_liq_pnl_usd": "-1000.00",
+        "net_hedged_liq_pnl_usd": "-500.00",
+        "risk_regime": "CROWDED_LONG_DOWNSIDE_ALERT"
+      }
+    },
+    {
+      "symbol": "ETH",
+      "market_pubkey": "9u7aqptdRFbsnnoHtjK13E5JkeM14EW5fAKTRPidVF88",
+      "onchain_verified": true,
+      "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "orderbook_slot": 477434071,
+      "mark_price": 1557.8,
+      "oracle_price": 1557.8,
+      "prev_day_mark_price": 1620.0,
+      "open_interest_base": 2266.758,
+      "open_interest_usd": 3531155.61,
+      "day_volume_usd": 11213122.19,
+      "hourly_funding_rate": 1.2799924394799998e-05,
+      "taker_fee": 0.00035,
+      "maintenance_margin_rate": 0.02,
+      "bids_top15": [
+        [
+          1557.5,
+          0.15
+        ],
+        [
+          1557.3,
+          0.5
+        ],
+        [
+          1557.2,
+          3.34
+        ],
+        [
+          1557.0,
+          8.136
+        ],
+        [
+          1556.7,
+          14.452
+        ],
+        [
+          1556.4,
+          1.0
+        ],
+        [
+          1556.2,
+          42.07
+        ],
+        [
+          1555.6,
+          72.901
+        ],
+        [
+          1555.0,
+          190.441
+        ],
+        [
+          1554.3,
+          490.393
+        ],
+        [
+          1553.4,
+          19.269
+        ],
+        [
+          1553.3,
+          19.269
+        ],
+        [
+          1553.2,
+          19.269
+        ],
+        [
+          1551.9,
+          0.5
+        ],
+        [
+          1550.4,
+          1.0
+        ]
+      ],
+      "asks_top15": [
+        [
+          1557.6,
+          3.34
+        ],
+        [
+          1557.8,
+          7.581
+        ],
+        [
+          1558.0,
+          0.65
+        ],
+        [
+          1558.1,
+          14.452
+        ],
+        [
+          1558.3,
+          0.975
+        ],
+        [
+          1558.6,
+          29.224
+        ],
+        [
+          1558.9,
+          1.3
+        ],
+        [
+          1559.2,
+          34.363
+        ],
+        [
+          1559.8,
+          81.25
+        ],
+        [
+          1560.3,
+          169.245
+        ],
+        [
+          1560.9,
+          618.21
+        ],
+        [
+          1561.3,
+          0.5
+        ],
+        [
+          1561.8,
+          19.269
+        ],
+        [
+          1561.9,
+          19.269
+        ],
+        [
+          1562.0,
+          19.269
+        ]
+      ],
+      "prediction_strikes": [
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-500-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 500 (2026)",
+          "strike": 500.0,
+          "direction": "down",
+          "yes_prob": 0.016,
+          "volume_usd": 178198.67,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-600-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 600 (2026)",
+          "strike": 600.0,
+          "direction": "down",
+          "yes_prob": 0.019,
+          "volume_usd": 42519.59,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-700-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 700 (2026)",
+          "strike": 700.0,
+          "direction": "down",
+          "yes_prob": 0.039,
+          "volume_usd": 98564.78,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-800-by-december-31-2026-568",
+          "title": "ETH \u2193 800 (2026)",
+          "strike": 800.0,
+          "direction": "down",
+          "yes_prob": 0.0545,
+          "volume_usd": 1834863.11,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-1000-by-december-31-2026-273-175",
+          "title": "ETH \u2193 1,000 (2026)",
+          "strike": 1000.0,
+          "direction": "down",
+          "yes_prob": 0.1505,
+          "volume_usd": 2800361.1,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-1250-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 1,250 (2026)",
+          "strike": 1250.0,
+          "direction": "down",
+          "yes_prob": 0.355,
+          "volume_usd": 1325928.24,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-3000-by-december-31-2026-from-june-8",
+          "title": "ETH \u2191 3,000 (2026)",
+          "strike": 3000.0,
+          "direction": "up",
+          "yes_prob": 0.0195,
+          "volume_usd": 632524.5,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-3500-by-december-31-2026",
+          "title": "ETH \u2191 3,500 (2026)",
+          "strike": 3500.0,
+          "direction": "up",
+          "yes_prob": 0.015,
+          "volume_usd": 1275754.8,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-4500-by-december-31-2026",
+          "title": "ETH \u2191 4,500 (2026)",
+          "strike": 4500.0,
+          "direction": "up",
+          "yes_prob": 0.007,
+          "volume_usd": 680495.38,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-5500-by-december-31-2026",
+          "title": "ETH \u2191 5,500 (2026)",
+          "strike": 5500.0,
+          "direction": "up",
+          "yes_prob": 0.0055,
+          "volume_usd": 368992.83,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-6000-by-december-31-2026",
+          "title": "ETH \u2191 6,000 (2026)",
+          "strike": 6000.0,
+          "direction": "up",
+          "yes_prob": 0.0055,
+          "volume_usd": 354987.93,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-6500-by-december-31-2026",
+          "title": "ETH \u2191 6,500 (2026)",
+          "strike": 6500.0,
+          "direction": "up",
+          "yes_prob": 0.0065,
+          "volume_usd": 288810.07,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-7500-by-december-31-2026",
+          "title": "ETH \u2191 7,500 (2026)",
+          "strike": 7500.0,
+          "direction": "up",
+          "yes_prob": 0.0055,
+          "volume_usd": 284899.1,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        }
+      ],
+      "default_engine_result": {
+        "symbol": "ETH",
+        "side": "LONG",
+        "collateral_usd": "1000.00",
+        "leverage": "10.00",
+        "notional_usd": "10000.00",
+        "mark_price": "1557.80",
+        "liquidation_price": "1435.16",
+        "liq_distance_pct": "7.87",
+        "entry_fee_usd": "3.50",
+        "projected_funding_usd": "9.22",
+        "funding_apr_pct": "11.21",
+        "orderbook_impact_bps": "0.67",
+        "implied_liq_prob_pct": "35.50",
+        "prob_method": "nearest_active_strike",
+        "matched_prediction_contract": {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-1250-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 1,250 (2026)",
+          "strike": 1250.0,
+          "direction": "down",
+          "yes_prob": 0.355,
+          "volume_usd": 1325928.24,
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        "hedge_coverage_pct": "50.00",
+        "hedge_spend_usd": "275.19",
+        "hedge_payout_if_liq_usd": "775.19",
+        "hedge_cost_pct_collateral": "27.52",
+        "unhedged_liq_pnl_usd": "-1000.00",
+        "net_hedged_liq_pnl_usd": "-500.00",
+        "risk_regime": "CROWDED_LONG_DOWNSIDE_ALERT"
+      }
+    }
+  ]
+}
