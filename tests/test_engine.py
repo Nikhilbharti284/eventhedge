@@ -62,13 +62,14 @@ def test_l2_exit_book_impact_and_fillable_pct():
 def test_kalshi_otm_filter_never_classifies_below_spot_as_up():
     now_dt = datetime(2026, 12, 4, 16, 0, tzinfo=timezone.utc)
     raw = [
-        {"ticker": "KXBTCD-1", "yes_sub_title": "$48,500 or above", "yes_ask_dollars": "0.92", "close_time": "2026-12-05T16:00:00Z"},
+        {"ticker": "KXBTCD-1", "yes_sub_title": "$48,500 or above", "yes_bid_dollars": "0.91", "yes_ask_dollars": "0.93", "no_ask_dollars": "0.09", "close_time": "2026-12-05T16:00:00Z"},
         {"ticker": "KXBTCD-2", "yes_sub_title": "$55,000 or above", "yes_ask_dollars": "0.18", "close_time": "2026-12-05T16:00:00Z"},
     ]
     parsed = filter_otm_kalshi_markets(raw, "BTC", "KXBTCD", 51200.0, now_dt)
     by_tk = {x["ticker"]: x for x in parsed}
     assert by_tk["KXBTCD-1"]["direction"] == "down"
-    assert by_tk["KXBTCD-1"]["yes_prob"] == 0.08
+    assert by_tk["KXBTCD-1"]["yes_prob"] == 0.09
+    assert "NO on" in by_tk["KXBTCD-1"]["title"]
     assert by_tk["KXBTCD-2"]["direction"] == "up"
     assert by_tk["KXBTCD-2"]["yes_prob"] == 0.18
 

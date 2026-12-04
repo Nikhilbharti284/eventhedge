@@ -1,156 +1,168 @@
 {
   "project": "EventHedge",
   "version": "2.0.0",
-  "captured_at_iso": "2026-12-04T16:28:18Z",
-  "rpc_slot": 477440957,
+  "captured_at_iso": "2026-12-04T16:40:16Z",
+  "rpc_slot": 477444309,
   "markets": [
     {
       "symbol": "SOL",
       "market_pubkey": "71Si24E4uc3oCaPbPZTozC1ptSNNqygjjebxSmErSsC2",
       "onchain_verified": true,
       "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
-      "rpc_context_slot": 477440944,
-      "orderbook_slot": 477440942,
-      "mark_price": 64.46,
-      "oracle_price": 64.43,
-      "open_interest_usd": 2415046.11,
-      "day_volume_usd": 10381548.77,
-      "hourly_funding_rate": 1.24107973937e-05,
+      "rpc_context_slot": 477444297,
+      "orderbook_slot": 477444296,
+      "mark_price": 64.28,
+      "oracle_price": 64.26,
+      "open_interest_usd": 2409508.8,
+      "day_volume_usd": 10255569.6,
+      "hourly_funding_rate": 1.24455507156e-05,
       "taker_fee": 0.00035,
       "max_leverage": 25.0,
       "maintenance_margin_rate": 0.02,
       "bids_top15": [
         [
-          64.49,
+          64.31,
           19.0
         ],
         [
-          64.48,
-          147.63
+          64.3,
+          147.94
         ],
         [
-          64.47,
-          542.58
-        ],
-        [
-          64.46,
-          2095.09
-        ],
-        [
-          64.43,
-          3072.8
-        ],
-        [
-          64.4,
-          3077.45
-        ],
-        [
-          64.38,
-          2889.67
-        ],
-        [
-          64.36,
-          5611.73
-        ],
-        [
-          64.33,
-          10688.05
+          64.29,
+          543.87
         ],
         [
           64.28,
-          341.42
-        ],
-        [
-          64.27,
-          341.42
-        ],
-        [
-          64.26,
-          372.46
+          2100.92
         ],
         [
           64.25,
-          355.42
+          3081.35
         ],
         [
-          64.24,
-          341.42
+          64.22,
+          3086.02
         ],
         [
-          64.23,
-          341.42
+          64.2,
+          2912.92
+        ],
+        [
+          64.18,
+          5627.36
+        ],
+        [
+          64.15,
+          10717.81
+        ],
+        [
+          64.14,
+          0.77
+        ],
+        [
+          64.1,
+          342.37
+        ],
+        [
+          64.09,
+          342.37
+        ],
+        [
+          64.08,
+          373.5
+        ],
+        [
+          64.07,
+          356.37
+        ],
+        [
+          64.06,
+          342.37
         ]
       ],
       "asks_top15": [
         [
-          64.5,
-          127.59
+          64.32,
+          127.94
         ],
         [
-          64.51,
-          504.58
+          64.33,
+          505.87
         ],
         [
-          64.52,
-          2143.63
+          64.34,
+          2177.92
         ],
         [
-          64.55,
-          3072.8
+          64.37,
+          3081.35
         ],
         [
-          64.58,
-          3077.45
+          64.4,
+          3086.02
         ],
         [
-          64.6,
-          2889.67
+          64.42,
+          2897.72
         ],
         [
-          64.62,
-          5611.73
+          64.44,
+          5627.36
         ],
         [
-          64.64,
+          64.46,
           14.0
         ],
         [
-          64.65,
-          10688.05
+          64.47,
+          10717.81
         ],
         [
-          64.7,
-          369.42
+          64.52,
+          370.37
         ],
         [
-          64.71,
-          342.19
+          64.53,
+          342.37
         ],
         [
-          64.72,
-          341.42
+          64.54,
+          342.37
         ],
         [
-          64.73,
-          341.42
+          64.55,
+          342.37
         ],
         [
-          64.74,
-          341.42
+          64.56,
+          342.37
         ],
         [
-          64.75,
-          341.42
+          64.57,
+          342.37
         ]
       ],
       "prediction_strikes": [
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-dip-to-20-by-december-31-2026-143-365",
+          "title": "SOL \u2193 20 (by 2027-01-01)",
+          "strike": 20.0,
+          "direction": "down",
+          "yes_prob": 0.021,
+          "volume_usd": 294695.7,
+          "days_to_expiry": 28,
+          "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
         {
           "venue": "Polymarket",
           "ticker": "will-solana-dip-to-30-by-december-31-2026-from-june-8-181",
           "title": "SOL \u2193 30 (by 2027-01-01)",
           "strike": 30.0,
           "direction": "down",
-          "yes_prob": 0.055,
+          "yes_prob": 0.093,
           "volume_usd": 129836.42,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -162,7 +174,7 @@
           "title": "SOL \u2193 40 (by 2027-01-01)",
           "strike": 40.0,
           "direction": "down",
-          "yes_prob": 0.1215,
+          "yes_prob": 0.138,
           "volume_usd": 336742.27,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -174,7 +186,7 @@
           "title": "SOL \u2193 50 (by 2027-01-01)",
           "strike": 50.0,
           "direction": "down",
-          "yes_prob": 0.3435,
+          "yes_prob": 0.373,
           "volume_usd": 260857.44,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -186,8 +198,20 @@
           "title": "SOL \u2193 60 (by 2027-01-01)",
           "strike": 60.0,
           "direction": "down",
-          "yes_prob": 0.6825,
+          "yes_prob": 0.698,
           "volume_usd": 330904.75,
+          "days_to_expiry": 28,
+          "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
+          "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-solana-reach-140-by-december-31-2026-from-june-8",
+          "title": "SOL \u2191 140 (by 2027-01-01)",
+          "strike": 140.0,
+          "direction": "up",
+          "yes_prob": 0.023,
+          "volume_usd": 159386.87,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027"
@@ -200,15 +224,15 @@
         "leverage": "10.00",
         "max_leverage": "25.00",
         "notional_usd": "10000.00",
-        "mark_price": "64.46",
-        "liquidation_price": "59.38",
+        "mark_price": "64.28",
+        "liquidation_price": "59.22",
         "liq_distance_pct": "7.88",
         "entry_fee_usd": "3.50",
-        "projected_funding_usd": "8.94",
-        "funding_apr_pct": "10.87",
-        "exit_book_impact_bps": "3.29",
+        "projected_funding_usd": "8.96",
+        "funding_apr_pct": "10.90",
+        "exit_book_impact_bps": "3.30",
         "l2_fillable_pct": "100.00",
-        "contract_price_prob_pct": "68.25",
+        "contract_price_prob_pct": "69.80",
         "horizon_mismatch_warn": true,
         "horizon_note": "Horizon mismatch: 72h perp vs 28d contract expiry (Binance 1m candle touch (basis risk vs Phoenix mark)).",
         "matched_prediction_contract": {
@@ -217,24 +241,24 @@
           "title": "SOL \u2193 60 (by 2027-01-01)",
           "strike": 60.0,
           "direction": "down",
-          "yes_prob": 0.6825,
+          "yes_prob": 0.698,
           "volume_usd": 330904.75,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-solana-hit-before-2027",
-          "strike_gap_pct": "1.04"
+          "strike_gap_pct": "1.32"
         },
         "hedge_status": "ADD_MARGIN_CHEAPER",
-        "hedge_spend_usd": "1074.94",
-        "hedge_contracts": "1575",
-        "hedge_payout_if_pays_usd": "1575.00",
-        "hedge_cost_pct_collateral": "107.49",
-        "add_margin_alt_liq_price": "52.45",
+        "hedge_spend_usd": "1155.89",
+        "hedge_contracts": "1656",
+        "hedge_payout_if_pays_usd": "1656.00",
+        "hedge_cost_pct_collateral": "115.59",
+        "add_margin_alt_liq_price": "51.79",
         "outcomes": {
-          "liq_contract_pays_pnl": "-499.94",
-          "liq_contract_misses_pnl": "-2074.94",
-          "no_liq_10pct_move_pnl": "-87.38",
-          "add_margin_10pct_move_pnl": "987.56"
+          "liq_contract_pays_pnl": "-499.89",
+          "liq_contract_misses_pnl": "-2155.89",
+          "no_liq_10pct_move_pnl": "-168.35",
+          "add_margin_10pct_move_pnl": "987.54"
         },
         "recommendation": "ADD_MARGIN_CHEAPER"
       }
@@ -244,138 +268,138 @@
       "market_pubkey": "AXFz1MuzMUBHi5UKJuK3FDCQ73o3rSzubGU2mPr4LLU7",
       "onchain_verified": true,
       "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
-      "rpc_context_slot": 477440953,
-      "orderbook_slot": 477440952,
-      "mark_price": 51091.0,
-      "oracle_price": 51113.0,
-      "open_interest_usd": 5705807.12,
-      "day_volume_usd": 33444819.43,
-      "hourly_funding_rate": 1.2526668102e-05,
+      "rpc_context_slot": 477444305,
+      "orderbook_slot": 477444305,
+      "mark_price": 50677.0,
+      "oracle_price": 50698.0,
+      "open_interest_usd": 5712706.72,
+      "day_volume_usd": 33602518.59,
+      "hourly_funding_rate": 1.24964645368e-05,
       "taker_fee": 0.00035,
       "max_leverage": 40.0,
       "maintenance_margin_rate": 0.0125,
       "bids_top15": [
         [
-          51106.0,
-          0.115
+          50686.0,
+          0.0012
         ],
         [
-          51102.0,
+          50683.0,
+          0.1159
+        ],
+        [
+          50680.0,
           0.005
         ],
         [
-          51100.0,
-          0.4403
+          50677.0,
+          0.4439
         ],
         [
-          51096.0,
+          50674.0,
           0.02
         ],
         [
-          51094.0,
-          1.0675
+          50671.0,
+          1.0764
         ],
         [
-          51090.0,
-          0.08
+          50665.0,
+          2.2959
         ],
         [
-          51088.0,
-          2.2769
+          50662.0,
+          0.04
         ],
         [
-          51081.0,
-          3.3851
+          50659.0,
+          3.4133
         ],
         [
-          51078.0,
-          0.16
+          50648.0,
+          3.7882
         ],
         [
-          51070.0,
-          3.7568
+          50636.0,
+          6.2811
         ],
         [
-          51059.0,
-          6.2291
+          50620.0,
+          15.1357
         ],
         [
-          51043.0,
-          15.0104
+          50614.0,
+          13.2982
         ],
         [
-          51037.0,
-          13.1881
-        ],
-        [
-          50925.0,
+          50505.0,
           0.012
         ],
         [
-          50874.0,
+          50455.0,
           0.035
         ]
       ],
       "asks_top15": [
         [
-          51115.0,
+          50694.0,
+          0.1159
+        ],
+        [
+          50699.0,
+          0.0012
+        ],
+        [
+          50700.0,
+          0.4439
+        ],
+        [
+          50705.0,
           0.005
         ],
         [
-          51121.0,
-          0.135
+          50706.0,
+          1.0764
         ],
         [
-          51127.0,
-          0.5203
+          50711.0,
+          0.02
         ],
         [
-          51133.0,
-          1.0675
+          50712.0,
+          2.3551
         ],
         [
-          51139.0,
-          2.4956
+          50718.0,
+          3.4133
         ],
         [
-          51146.0,
-          3.3851
+          50723.0,
+          0.04
         ],
         [
-          51157.0,
-          4.5395
+          50729.0,
+          4.5774
         ],
         [
-          51168.0,
-          6.2291
+          50741.0,
+          6.2811
         ],
         [
-          51184.0,
-          15.0104
+          50757.0,
+          15.1357
         ],
         [
-          51190.0,
-          13.1881
+          50763.0,
+          13.2982
         ],
         [
-          51210.0,
-          0.0391
+          50803.0,
+          0.0395
         ],
         [
-          51232.0,
+          50809.0,
           0.012
-        ],
-        [
-          51283.0,
-          0.035
-        ],
-        [
-          51359.0,
-          0.047
-        ],
-        [
-          51461.0,
-          0.058
         ]
       ],
       "prediction_strikes": [
@@ -385,8 +409,8 @@
           "title": "BTC \u2193 20,000 (by 2027-01-01)",
           "strike": 20000.0,
           "direction": "down",
-          "yes_prob": 0.0255,
-          "volume_usd": 857649.8,
+          "yes_prob": 0.027,
+          "volume_usd": 857759.8,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -397,8 +421,8 @@
           "title": "BTC \u2193 25,000 (by 2027-01-01)",
           "strike": 25000.0,
           "direction": "down",
-          "yes_prob": 0.0375,
-          "volume_usd": 1920386.19,
+          "yes_prob": 0.039,
+          "volume_usd": 1920392.32,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -409,7 +433,7 @@
           "title": "BTC \u2193 30,000 (by 2027-01-01)",
           "strike": 30000.0,
           "direction": "down",
-          "yes_prob": 0.0615,
+          "yes_prob": 0.063,
           "volume_usd": 1479247.77,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -421,8 +445,8 @@
           "title": "BTC \u2193 35,000 (by 2027-01-01)",
           "strike": 35000.0,
           "direction": "down",
-          "yes_prob": 0.1115,
-          "volume_usd": 4718992.66,
+          "yes_prob": 0.116,
+          "volume_usd": 4719512.13,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -433,8 +457,8 @@
           "title": "BTC \u2193 40,000 (by 2027-01-01)",
           "strike": 40000.0,
           "direction": "down",
-          "yes_prob": 0.244,
-          "volume_usd": 4565658.61,
+          "yes_prob": 0.256,
+          "volume_usd": 4565665.38,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -445,8 +469,8 @@
           "title": "BTC \u2193 45,000 (by 2027-01-01)",
           "strike": 45000.0,
           "direction": "down",
-          "yes_prob": 0.448,
-          "volume_usd": 13056483.91,
+          "yes_prob": 0.464,
+          "volume_usd": 13057032.54,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
@@ -457,103 +481,103 @@
           "title": "BTC \u2193 50,000 (by 2027-01-01)",
           "strike": 50000.0,
           "direction": "down",
-          "yes_prob": 0.866,
-          "volume_usd": 10945632.32,
+          "yes_prob": 0.907,
+          "volume_usd": 10945868.68,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48899.99",
-          "title": "BTC $48,900 or above (2026-12-04)",
+          "title": "BTC NO on '$48,900 or above' (2026-12-04)",
           "strike": 48900.0,
           "direction": "down",
-          "yes_prob": 0.08,
-          "volume_usd": 6639.12,
+          "yes_prob": 0.14,
+          "volume_usd": 6834.12,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48799.99",
-          "title": "BTC $48,800 or above (2026-12-04)",
+          "title": "BTC NO on '$48,800 or above' (2026-12-04)",
           "strike": 48800.0,
           "direction": "down",
-          "yes_prob": 0.08,
-          "volume_usd": 5867.25,
+          "yes_prob": 0.12,
+          "volume_usd": 5956.25,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48699.99",
-          "title": "BTC $48,700 or above (2026-12-04)",
+          "title": "BTC NO on '$48,700 or above' (2026-12-04)",
           "strike": 48700.0,
           "direction": "down",
-          "yes_prob": 0.07,
-          "volume_usd": 6180.18,
+          "yes_prob": 0.12,
+          "volume_usd": 6224.18,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48599.99",
-          "title": "BTC $48,600 or above (2026-12-04)",
+          "title": "BTC NO on '$48,600 or above' (2026-12-04)",
           "strike": 48600.0,
           "direction": "down",
-          "yes_prob": 0.06,
-          "volume_usd": 4006.65,
+          "yes_prob": 0.1,
+          "volume_usd": 4017.15,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48499.99",
-          "title": "BTC $48,500 or above (2026-12-04)",
+          "title": "BTC NO on '$48,500 or above' (2026-12-04)",
           "strike": 48500.0,
           "direction": "down",
-          "yes_prob": 0.06,
-          "volume_usd": 5976.68,
+          "yes_prob": 0.1,
+          "volume_usd": 6055.29,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48399.99",
-          "title": "BTC $48,400 or above (2026-12-04)",
+          "title": "BTC NO on '$48,400 or above' (2026-12-04)",
           "strike": 48400.0,
           "direction": "down",
-          "yes_prob": 0.05,
-          "volume_usd": 2108.26,
+          "yes_prob": 0.09,
+          "volume_usd": 4269.76,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48299.99",
-          "title": "BTC $48,300 or above (2026-12-04)",
+          "title": "BTC NO on '$48,300 or above' (2026-12-04)",
           "strike": 48300.0,
           "direction": "down",
-          "yes_prob": 0.05,
-          "volume_usd": 13957.61,
+          "yes_prob": 0.09,
+          "volume_usd": 14002.11,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
           "url": "https://kalshi.com/markets/kxbtcd"
         },
         {
-          "venue": "Kalshi Public v2",
+          "venue": "Kalshi Public v2 (Indicative Ask)",
           "ticker": "KXBTCD-26DEC0417-T48199.99",
-          "title": "BTC $48,200 or above (2026-12-04)",
+          "title": "BTC NO on '$48,200 or above' (2026-12-04)",
           "strike": 48200.0,
           "direction": "down",
-          "yes_prob": 0.04,
+          "yes_prob": 0.08,
           "volume_usd": 4510.59,
           "days_to_expiry": 1,
           "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
@@ -567,43 +591,43 @@
         "leverage": "10.00",
         "max_leverage": "40.00",
         "notional_usd": "10000.00",
-        "mark_price": "51091.00",
-        "liquidation_price": "46684.50",
-        "liq_distance_pct": "8.62",
+        "mark_price": "50677.00",
+        "liquidation_price": "46306.11",
+        "liq_distance_pct": "8.63",
         "entry_fee_usd": "3.50",
-        "projected_funding_usd": "9.02",
-        "funding_apr_pct": "10.97",
-        "exit_book_impact_bps": "2.46",
+        "projected_funding_usd": "9.00",
+        "funding_apr_pct": "10.95",
+        "exit_book_impact_bps": "0.72",
         "l2_fillable_pct": "100.00",
-        "contract_price_prob_pct": "4.00",
-        "horizon_mismatch_warn": false,
-        "horizon_note": "Horizon aligned (72h perp vs 1d contract).",
+        "contract_price_prob_pct": "46.40",
+        "horizon_mismatch_warn": true,
+        "horizon_note": "Horizon mismatch: 72h perp vs 28d contract expiry (Binance 1m candle touch (basis risk vs Phoenix mark)).",
         "matched_prediction_contract": {
-          "venue": "Kalshi Public v2",
-          "ticker": "KXBTCD-26DEC0417-T48199.99",
-          "title": "BTC $48,200 or above (2026-12-04)",
-          "strike": 48200.0,
+          "venue": "Polymarket",
+          "ticker": "will-bitcoin-dip-to-45000-by-december-31-2026-674-923-755-971-998-525-926-245-316-517-544-589-965-923-986-841-815-224-586-231-289-533-573",
+          "title": "BTC \u2193 45,000 (by 2027-01-01)",
+          "strike": 45000.0,
           "direction": "down",
-          "yes_prob": 0.04,
-          "volume_usd": 4510.59,
-          "days_to_expiry": 1,
-          "settlement_rule": "Kalshi CF Benchmarks expiry threshold (not continuous touch)",
-          "url": "https://kalshi.com/markets/kxbtcd",
-          "strike_gap_pct": "3.25"
+          "yes_prob": 0.464,
+          "volume_usd": 13057032.54,
+          "days_to_expiry": 28,
+          "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
+          "url": "https://polymarket.com/event/what-price-will-bitcoin-hit-before-2027",
+          "strike_gap_pct": "2.82"
         },
-        "hedge_status": "HEDGE_VIABLE",
-        "hedge_spend_usd": "20.84",
-        "hedge_contracts": "521",
-        "hedge_payout_if_pays_usd": "521.00",
-        "hedge_cost_pct_collateral": "2.08",
-        "add_margin_alt_liq_price": "46578.03",
+        "hedge_status": "ADD_MARGIN_CHEAPER",
+        "hedge_spend_usd": "432.91",
+        "hedge_contracts": "933",
+        "hedge_payout_if_pays_usd": "933.00",
+        "hedge_cost_pct_collateral": "43.29",
+        "add_margin_alt_liq_price": "44112.25",
         "outcomes": {
-          "liq_contract_pays_pnl": "-499.84",
-          "liq_contract_misses_pnl": "-1020.84",
-          "no_liq_10pct_move_pnl": "966.64",
-          "add_margin_10pct_move_pnl": "987.48"
+          "liq_contract_pays_pnl": "-499.91",
+          "liq_contract_misses_pnl": "-1432.91",
+          "no_liq_10pct_move_pnl": "554.59",
+          "add_margin_10pct_move_pnl": "987.50"
         },
-        "recommendation": "HEDGE_VIABLE"
+        "recommendation": "ADD_MARGIN_CHEAPER"
       }
     },
     {
@@ -611,148 +635,160 @@
       "market_pubkey": "9u7aqptdRFbsnnoHtjK13E5JkeM14EW5fAKTRPidVF88",
       "onchain_verified": true,
       "onchain_owner": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
-      "rpc_context_slot": 477440957,
-      "orderbook_slot": 477440956,
-      "mark_price": 1561.7,
-      "oracle_price": 1561.9,
-      "open_interest_usd": 3539919.45,
-      "day_volume_usd": 10545975.67,
-      "hourly_funding_rate": 1.25041799179e-05,
+      "rpc_context_slot": 477444309,
+      "orderbook_slot": 477444309,
+      "mark_price": 1554.2,
+      "oracle_price": 1554.1,
+      "open_interest_usd": 3522909.8,
+      "day_volume_usd": 10532163.89,
+      "hourly_funding_rate": 1.2436194398e-05,
       "taker_fee": 0.00035,
       "max_leverage": 25.0,
       "maintenance_margin_rate": 0.02,
       "bids_top15": [
         [
-          1561.9,
+          1553.8,
           0.15
         ],
         [
-          1561.7,
-          3.83
-        ],
-        [
-          1561.5,
-          7.364
-        ],
-        [
-          1561.4,
-          0.75
-        ],
-        [
-          1561.2,
-          14.409
-        ],
-        [
-          1560.8,
-          1.0
-        ],
-        [
-          1560.7,
-          41.945
-        ],
-        [
-          1560.1,
-          72.684
-        ],
-        [
-          1559.5,
-          189.874
-        ],
-        [
-          1558.8,
-          488.934
-        ],
-        [
-          1557.9,
-          19.212
-        ],
-        [
-          1557.8,
-          19.212
-        ],
-        [
-          1557.7,
-          19.212
-        ],
-        [
-          1556.5,
+          1553.7,
           0.5
         ],
         [
-          1555.0,
+          1553.5,
+          3.348
+        ],
+        [
+          1553.4,
+          0.75
+        ],
+        [
+          1553.3,
+          7.404
+        ],
+        [
+          1553.0,
+          14.486
+        ],
+        [
+          1552.8,
           1.0
+        ],
+        [
+          1552.5,
+          42.171
+        ],
+        [
+          1551.9,
+          73.075
+        ],
+        [
+          1551.3,
+          190.895
+        ],
+        [
+          1550.6,
+          491.564
+        ],
+        [
+          1549.7,
+          19.315
+        ],
+        [
+          1549.6,
+          19.315
+        ],
+        [
+          1549.5,
+          19.315
+        ],
+        [
+          1548.2,
+          0.5
         ]
       ],
       "asks_top15": [
         [
-          1562.2,
-          3.525
+          1553.9,
+          3.348
         ],
         [
-          1562.4,
-          8.014
+          1554.1,
+          7.404
         ],
         [
-          1562.7,
-          15.384
+          1554.2,
+          0.195
         ],
         [
-          1563.2,
-          29.138
+          1554.4,
+          15.136
         ],
         [
-          1563.3,
+          1554.7,
+          0.975
+        ],
+        [
+          1554.9,
+          29.294
+        ],
+        [
+          1555.3,
           1.3
         ],
         [
-          1563.8,
-          34.261
+          1555.5,
+          34.445
         ],
         [
-          1564.4,
-          81.009
+          1556.1,
+          81.444
         ],
         [
-          1564.9,
-          168.742
+          1556.6,
+          169.649
         ],
         [
-          1565.5,
-          616.371
+          1557.2,
+          619.686
         ],
         [
-          1565.9,
+          1557.5,
           0.5
         ],
         [
-          1566.4,
-          19.212
+          1558.1,
+          19.315
         ],
         [
-          1566.5,
-          19.212
+          1558.2,
+          19.315
         ],
         [
-          1566.6,
-          19.212
-        ],
-        [
-          1567.5,
-          1.0
-        ],
-        [
-          1569.8,
-          1.5
+          1558.3,
+          19.315
         ]
       ],
       "prediction_strikes": [
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-dip-to-600-by-december-31-2026-from-june-8",
+          "title": "ETH \u2193 600 (by 2027-01-01)",
+          "strike": 600.0,
+          "direction": "down",
+          "yes_prob": 0.021,
+          "volume_usd": 42519.59,
+          "days_to_expiry": 28,
+          "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
         {
           "venue": "Polymarket",
           "ticker": "will-ethereum-dip-to-700-by-december-31-2026-from-june-8",
           "title": "ETH \u2193 700 (by 2027-01-01)",
           "strike": 700.0,
           "direction": "down",
-          "yes_prob": 0.0435,
+          "yes_prob": 0.047,
           "volume_usd": 98564.78,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -764,7 +800,7 @@
           "title": "ETH \u2193 800 (by 2027-01-01)",
           "strike": 800.0,
           "direction": "down",
-          "yes_prob": 0.055,
+          "yes_prob": 0.059,
           "volume_usd": 1834863.11,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -776,7 +812,7 @@
           "title": "ETH \u2193 1,000 (by 2027-01-01)",
           "strike": 1000.0,
           "direction": "down",
-          "yes_prob": 0.148,
+          "yes_prob": 0.157,
           "volume_usd": 2800361.1,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
@@ -788,8 +824,20 @@
           "title": "ETH \u2193 1,250 (by 2027-01-01)",
           "strike": 1250.0,
           "direction": "down",
-          "yes_prob": 0.355,
-          "volume_usd": 1325928.24,
+          "yes_prob": 0.36,
+          "volume_usd": 1325951.32,
+          "days_to_expiry": 28,
+          "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
+          "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
+        },
+        {
+          "venue": "Polymarket",
+          "ticker": "will-ethereum-reach-3000-by-december-31-2026-from-june-8",
+          "title": "ETH \u2191 3,000 (by 2027-01-01)",
+          "strike": 3000.0,
+          "direction": "up",
+          "yes_prob": 0.021,
+          "volume_usd": 632524.5,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027"
@@ -802,15 +850,15 @@
         "leverage": "10.00",
         "max_leverage": "25.00",
         "notional_usd": "10000.00",
-        "mark_price": "1561.70",
-        "liquidation_price": "1438.72",
+        "mark_price": "1554.20",
+        "liquidation_price": "1431.80",
         "liq_distance_pct": "7.88",
         "entry_fee_usd": "3.50",
-        "projected_funding_usd": "9.00",
-        "funding_apr_pct": "10.95",
-        "exit_book_impact_bps": "0.45",
+        "projected_funding_usd": "8.95",
+        "funding_apr_pct": "10.89",
+        "exit_book_impact_bps": "4.77",
         "l2_fillable_pct": "100.00",
-        "contract_price_prob_pct": "35.50",
+        "contract_price_prob_pct": "36.00",
         "horizon_mismatch_warn": true,
         "horizon_note": "Horizon mismatch: 72h perp vs 28d contract expiry (Binance 1m candle touch (basis risk vs Phoenix mark)).",
         "matched_prediction_contract": {
@@ -819,24 +867,24 @@
           "title": "ETH \u2193 1,250 (by 2027-01-01)",
           "strike": 1250.0,
           "direction": "down",
-          "yes_prob": 0.355,
-          "volume_usd": 1325928.24,
+          "yes_prob": 0.36,
+          "volume_usd": 1325951.32,
           "days_to_expiry": 28,
           "settlement_rule": "Binance 1m candle touch (basis risk vs Phoenix mark)",
           "url": "https://polymarket.com/event/what-price-will-ethereum-hit-before-2027",
-          "strike_gap_pct": "13.12"
+          "strike_gap_pct": "12.70"
         },
         "hedge_status": "HEDGE_WITH_BASIS_WARN",
-        "hedge_spend_usd": "275.13",
-        "hedge_contracts": "775",
-        "hedge_payout_if_pays_usd": "775.00",
-        "hedge_cost_pct_collateral": "27.51",
-        "add_margin_alt_liq_price": "1395.75",
+        "hedge_spend_usd": "281.16",
+        "hedge_contracts": "781",
+        "hedge_payout_if_pays_usd": "781.00",
+        "hedge_cost_pct_collateral": "28.12",
+        "add_margin_alt_liq_price": "1388.10",
         "outcomes": {
-          "liq_contract_pays_pnl": "-500.13",
-          "liq_contract_misses_pnl": "-1275.13",
-          "no_liq_10pct_move_pnl": "712.37",
-          "add_margin_10pct_move_pnl": "987.50"
+          "liq_contract_pays_pnl": "-500.16",
+          "liq_contract_misses_pnl": "-1281.16",
+          "no_liq_10pct_move_pnl": "706.39",
+          "add_margin_10pct_move_pnl": "987.55"
         },
         "recommendation": "HEDGE_WITH_BASIS_WARN"
       }

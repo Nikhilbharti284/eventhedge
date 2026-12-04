@@ -167,7 +167,7 @@ function evalEngineJS(mkt, f) {
 
   const pExec = r4(contract.yes_prob);
   const cDays = contract.days_to_expiry || 30;
-  const horizonWarn = (hrs / 24) > 0 && cDays > ((hrs / 24) * 2);
+  const horizonWarn = (hrs / 24) > 0 && (cDays < (hrs / 24) || cDays > ((hrs / 24) * 2));
   const horizonNote = horizonWarn
     ? `Horizon mismatch: ${hrs}h perp vs ${cDays}d contract expiry (${contract.settlement_rule || "external index"}).`
     : `Horizon aligned (${hrs}h perp vs ${cDays}d contract).`;
@@ -257,7 +257,7 @@ function renderBuildOut() {
     <div class="grid">
       <div class="card"><div class="k">Engine Verdict</div><div class="v"><span class="badge ${r.rec}">${LABELS[r.rec] || r.rec}</span></div><div class="sub">Notional: ${fmtUsd(r.notional)}</div></div>
       <div class="card"><div class="k">Isolated Liq Price</div><div class="v">${fmtUsd(r.liqPx)}</div><div class="sub">${r.liqDist.toFixed(2)}% from ${fmtUsd(r.mark)} · L2 ${r.book.fillable_pct}% fillable</div></div>
-      <div class="card"><div class="k">Executable Contract</div><div class="v">${r.pExec != null ? (r.pExec*100).toFixed(2) + "%" : "Suppressed"}</div><div class="sub">${r.contract ? `${r.contract.venue}: ${r.contract.title}` : "No OTM strike within 15%"}</div></div>
+      <div class="card"><div class="k">Indicative Ask Quote</div><div class="v">${r.pExec != null ? (r.pExec*100).toFixed(2) + "%" : "Suppressed"}</div><div class="sub">${r.contract ? `${r.contract.venue}: ${r.contract.title}` : "No OTM strike within 15%"}</div></div>
       <div class="card"><div class="k">Hedge Spend / Alt Liq</div><div class="v">${fmtUsd(r.spend)}</div><div class="sub">Add-Margin Alt Liq: <strong>${fmtUsd(r.altLiqPx)}</strong></div></div>
     </div>
     <div class="table-wrap"><table><thead><tr><th>4-Outcome Basis-Risk Scenario</th><th>Perp PnL</th><th>Hedge Cash Flow</th><th>Net Outcome</th></tr></thead><tbody>
@@ -271,6 +271,7 @@ function renderBuildOut() {
 async function refreshLivePhoenix() {
   if (!SNAP) return;
   document.getElementById("topBadge").textContent = "Refreshing live Phoenix API…";
+  let updated = 0;
   try {
     await Promise.all(SNAP.markets.map(async m => {
       const [stR, bkR] = await Promise.all([
@@ -283,18 +284,26 @@ async function refreshLivePhoenix() {
         m.oracle_price = Number(st.oracle_price);
         m.hourly_funding_rate = Number(st.current_funding_rate || 0) / 100.0;
         m.day_volume_usd = Number(st.day_volume_usd || 0);
+        updated++;
       }
       if (bkR.ok) {
         const bk = await bkR.json();
         m.bids_top15 = (bk.bids || []).slice(0, 15);
         m.asks_top15 = (bk.asks || []).slice(0, 15);
         m.orderbook_slot = bk.slot;
+        updated++;
       }
     }));
-    LIVE_MODE = true;
-    document.getElementById("topBadge").textContent = `LIVE Phoenix API · Slot ${SNAP.markets[0].orderbook_slot || SNAP.rpc_slot}`;
+    if (updated > 0) {
+      LIVE_MODE = true;
+      document.getElementById("topBadge").textContent = `LIVE Phoenix (${updated}/6 ok) · Slot ${SNAP.markets[0].orderbook_slot || SNAP.rpc_slot}`;
+    } else {
+      LIVE_MODE = false;
+      document.getElementById("topBadge").textContent = `Phoenix Unavailable · Snapshot Slot ${SNAP.rpc_slot}`;
+    }
     render();
   } catch (e) {
+    LIVE_MODE = false;
     document.getElementById("topBadge").textContent = `Snapshot Slot ${SNAP.rpc_slot} · ${SNAP.captured_at_iso.slice(0,16)}Z`;
   }
 }
@@ -334,7 +343,7 @@ async function inspectWallet() {
       out.innerHTML = `<div class="card"><strong>HTTP 200 OK — 0 open Phoenix Perps positions on <code>${pk.slice(0,10)}…</code></strong><div class="sub" style="margin-top:6px;">Verified live against <code>GET /v1/users/{pubkey}/positions?traderPdaIndex=0</code>. Use the Interactive Hedge Builder to model any SOL/BTC/ETH position.</div></div>`;
       return;
     }
-    out.innerHTML = pos.slice(0, 5).map((p, idx) => `<div class="card" style="margin-top:8px;"><strong>${p.symbol || "SOL"}-PERP</strong> · Size: ${p.size || p.baseLots || "n/a"} · Margin: ${p.collateral || "n/a"} <button style="margin-left:10px;" onclick="loadPositionIntoBuilder('${p.symbol || "SOL"}', '${(p.side || "LONG").toUpperCase()}', ${Number(p.collateral) || 1000})">Hedge This Position</button></div>`).join("");
+    out.innerHTML = pos.slice(0, 5).map((p, idx) => `<div class="card" style="margin-top:8px;"><strong>${p.symbol || "SOL"}-PERP</strong> · Size: ${p.size || p.baseLots || "n/a"} · Margin: ${p.collateral || "n/a"} <button style="margin-left:10px;" onclick="loadPositionIntoBuilder('${p.symbol || "SOL"}', '${(p.side || "LONG").toUpperCase()}', ${Number(p.collateral) || 1000})">Open What-If Builder</button></div>`).join("");
   } catch (e) {
     out.innerHTML = `<div class="notice">Network error querying Phoenix API: ${e.message}</div>`;
   }
@@ -348,7 +357,7 @@ function loadPositionIntoBuilder(sym, side, col) {
 function exportAudit() {
   if (!SNAP) return;
   const mkt = SNAP.markets.find(x => x.symbol === FORM.symbol) || SNAP.markets[0];
-  const computed = LAST_RESULT || evalEngineJS(mkt, FORM);
+  const computed = evalEngineJS(mkt, FORM);
   const blob = new Blob([JSON.stringify({ app: "EventHedge v2.0", live_mode: LIVE_MODE, form: FORM, computed_result: computed, snapshot: SNAP }, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "eventhedge-v2-audit.json"; a.click();
 }

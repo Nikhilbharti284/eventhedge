@@ -166,7 +166,7 @@ def evaluate_perp_hedge(
 
     p_exec = Q4(D(contract["yes_prob"]))
     contract_days = D(contract.get("days_to_expiry") or 30)
-    horizon_mismatch = bool(hold_days > 0 and contract_days > (hold_days * D(2)))
+    horizon_mismatch = bool(hold_days > 0 and (contract_days < hold_days or contract_days > (hold_days * D(2))))
     horizon_note = (
         f"Horizon mismatch: {int(hrs)}h perp vs {int(contract_days)}d contract expiry ({contract.get('settlement_rule', 'external index')})."
         if horizon_mismatch

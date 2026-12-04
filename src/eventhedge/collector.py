@@ -40,21 +40,19 @@ def filter_otm_kalshi_markets(
         if not num_m:
             continue
         strike = float(num_m.group(1).replace(",", ""))
-        bid = float(m.get("yes_bid_dollars") or 0)
-        ask = float(m.get("yes_ask_dollars") or 0)
-        last = float(m.get("last_price_dollars") or 0)
-        yes_p = ask if ask > 0 else (last if last > 0 else bid)
-        if yes_p <= 0.01 or yes_p >= 0.99:
-            continue
-
+        yes_bid = float(m.get("yes_bid_dollars") or 0)
+        yes_ask = float(m.get("yes_ask_dollars") or 0)
+        no_ask = float(m.get("no_ask_dollars") or (round(1.0 - yes_bid, 4) if yes_bid > 0 else 0))
         is_below_contract = "below" in sub.lower()
         if strike < mark_price:
-            # Downside OTM strike: we want P(below strike)
-            prob = yes_p if is_below_contract else round(1.0 - yes_p, 4)
+            # Downside OTM: buy YES if "below" contract, else buy NO at no_ask (1 - yes_bid)
+            prob = yes_ask if is_below_contract else no_ask
+            side_lbl = f"YES: {sub}" if is_below_contract else f"NO on '{sub}'"
             direction = "down"
         elif strike > mark_price:
-            # Upside OTM strike: we want P(above strike)
-            prob = round(1.0 - yes_p, 4) if is_below_contract else yes_p
+            # Upside OTM: buy NO if "below" contract, else buy YES at yes_ask
+            prob = no_ask if is_below_contract else yes_ask
+            side_lbl = f"NO on '{sub}'" if is_below_contract else f"YES: {sub}"
             direction = "up"
         else:
             continue
@@ -64,9 +62,9 @@ def filter_otm_kalshi_markets(
 
         close_iso = m.get("close_time") or ""
         out.append({
-            "venue": "Kalshi Public v2",
+            "venue": "Kalshi Public v2 (Indicative Ask)",
             "ticker": m.get("ticker"),
-            "title": f"{symbol} {sub} ({close_iso[:10]})",
+            "title": f"{symbol} {side_lbl} ({close_iso[:10]})",
             "strike": strike,
             "direction": direction,
             "yes_prob": round(prob, 4),
@@ -93,7 +91,8 @@ def parse_poly_strikes(client: httpx.Client, symbol: str, mark_price: float, now
         probs = json.loads(probs_raw) if isinstance(probs_raw, str) else probs_raw
         if not probs:
             continue
-        yes_p = float(probs[0])
+        best_ask = float(m.get("bestAsk") or 0)
+        yes_p = best_ask if 0.02 <= best_ask <= 0.98 else float(probs[0])
         if yes_p < 0.02 or yes_p > 0.98:
             continue
         num_match = re.search(r"([\d,]+(?:\.\d+)?)", title)
