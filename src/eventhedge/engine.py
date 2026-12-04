@@ -1,18 +1,17 @@
-from decimal import Decimal, ROUND_HALF_UP, ROUND_DOWN
+from decimal import Decimal, ROUND_HALF_UP
 from typing import Any, Dict, List, Optional
 
 D = lambda x: Decimal(str(x))
 Q2 = lambda x: x.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
 Q4 = lambda x: x.quantize(Decimal("0.0001"), rounding=ROUND_HALF_UP)
-QDOWN2 = lambda x: x.quantize(Decimal("0.01"), rounding=ROUND_DOWN)
 
 
-def estimate_orderbook_impact_bps(
+def estimate_liquidation_book_impact(
     levels: List[List[float]], notional_usd: Decimal, mark_price: Decimal
-) -> Decimal:
-    """Walk Phoenix L2 bids/asks to compute VWAP execution slippage in bps."""
+) -> Dict[str, Any]:
+    """Walk Phoenix L2 exit book (bids for LONG liq, asks for SHORT liq); report VWAP bps & fillable %."""
     if not levels or notional_usd <= 0 or mark_price <= 0:
-        return D(0)
+        return {"impact_bps": D(0), "fillable_pct": D(0)}
     rem_usd = notional_usd
     total_qty = D(0)
     total_cost = D(0)
@@ -22,53 +21,52 @@ def estimate_orderbook_impact_bps(
             continue
         lvl_usd = px * qty
         take_usd = min(rem_usd, lvl_usd)
-        take_qty = take_usd / px
-        total_qty += take_qty
+        total_qty += take_usd / px
         total_cost += take_usd
         rem_usd -= take_usd
         if rem_usd <= 0:
             break
     if total_qty <= 0:
-        return D(0)
+        return {"impact_bps": D(0), "fillable_pct": D(0)}
     vwap = total_cost / total_qty
     impact = abs(vwap - mark_price) / mark_price * D(10000)
-    if rem_usd > 0:
-        impact += (rem_usd / notional_usd) * D(250)
-    return Q2(impact)
+    fillable = ((notional_usd - rem_usd) / notional_usd) * D(100)
+    return {"impact_bps": Q2(impact), "fillable_pct": Q2(fillable)}
 
 
-def interpolate_touch_probability(
-    strikes: List[Dict[str, Any]], target_price: Decimal, direction: str
-) -> Dict[str, Any]:
+def select_eligible_contract(
+    strikes: List[Dict[str, Any]],
+    target_price: Decimal,
+    mark_price: Decimal,
+    direction: str,
+    max_strike_gap_pct: Decimal = D(15),
+) -> Optional[Dict[str, Any]]:
     """
-    Estimate risk-neutral probability of touching target_price from live prediction strikes.
-    direction: 'down' (for long liquidation) or 'up' (for short liquidation).
+    Pick the closest real, executable OTM prediction contract within max_strike_gap_pct of target_price.
+    Never invents a synthetic interpolated contract or fake prior.
     """
-    pts = [
-        (D(s["strike"]), D(s["yes_prob"]), s)
-        for s in strikes
-        if s.get("direction") == direction
-        and s.get("strike") is not None
-        and D("0.005") <= D(s["yes_prob"]) <= D("0.995")
-    ]
-    if not pts:
-        return {"prob": D("0.15"), "source_strike": None, "method": "fallback_prior"}
-
-    pts.sort(key=lambda x: x[0])
-    # Exact or bracketing interpolation
-    for i, (k, p, raw) in enumerate(pts):
-        if k == target_price:
-            return {"prob": Q4(p), "source_strike": raw, "method": "exact_strike"}
-        if i > 0 and pts[i - 1][0] < target_price < k:
-            k0, p0, raw0 = pts[i - 1]
-            w = (target_price - k0) / (k - k0)
-            interp = p0 + w * (p - p0)
-            nearest = raw if abs(k - target_price) < abs(k0 - target_price) else raw0
-            return {"prob": Q4(interp), "source_strike": nearest, "method": "linear_bracket"}
-
-    # Clamped nearest active strike
-    nearest_tuple = min(pts, key=lambda x: abs(x[0] - target_price))
-    return {"prob": Q4(nearest_tuple[1]), "source_strike": nearest_tuple[2], "method": "nearest_active_strike"}
+    eligible = []
+    for s in strikes:
+        if s.get("direction") != direction or s.get("strike") is None:
+            continue
+        k = D(s["strike"])
+        p = D(s["yes_prob"])
+        # Strict OTM guard relative to mark_price
+        if direction == "down" and k >= mark_price:
+            continue
+        if direction == "up" and k <= mark_price:
+            continue
+        if p < D("0.02") or p > D("0.98"):
+            continue
+        gap_pct = abs(k - target_price) / target_price * D(100) if target_price > 0 else D(999)
+        if gap_pct <= max_strike_gap_pct:
+            eligible.append((gap_pct, s))
+    if not eligible:
+        return None
+    eligible.sort(key=lambda x: x[0])
+    best = dict(eligible[0][1])
+    best["strike_gap_pct"] = str(Q2(eligible[0][0]))
+    return best
 
 
 def evaluate_perp_hedge(
@@ -78,20 +76,22 @@ def evaluate_perp_hedge(
     leverage: float,
     mark_price: float,
     hourly_funding_rate: float,
-    taker_fee_rate: float = 0.00085,
-    maintenance_margin_rate: float = 0.025,
+    taker_fee_rate: float = 0.00035,
+    maintenance_margin_rate: float = 0.02,
+    max_leverage: float = 25.0,
     hold_hours: int = 72,
     hedge_coverage_pct: float = 50.0,
-    orderbook_levels: Optional[List[List[float]]] = None,
+    exit_book_levels: Optional[List[List[float]]] = None,
     prediction_strikes: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    """Deterministic Phoenix/Solflare Isolated Perp Liquidation & Binary Hedge Engine."""
+    """Deterministic Phoenix/Solflare Isolated Perp Risk & Binary Hedge Evaluator (v2.0)."""
     side_u = side.upper()
     if side_u not in ("LONG", "SHORT"):
         raise ValueError("side must be LONG or SHORT")
 
     col = D(collateral_usd)
     lev = D(leverage)
+    max_lev = D(max_leverage)
     mark = D(mark_price)
     fund_hr = D(hourly_funding_rate)
     fee_r = D(taker_fee_rate)
@@ -99,81 +99,149 @@ def evaluate_perp_hedge(
     hrs = D(max(0, int(hold_hours)))
     cov = max(D(0), min(D(100), D(hedge_coverage_pct))) / D(100)
 
-    if col <= 0 or lev < 1 or lev > 50 or mark <= 0:
-        raise ValueError("Invalid collateral, leverage (1-50x), or mark price")
+    if col <= 0 or lev < 1 or lev > max_lev or mark <= 0:
+        raise ValueError(f"Invalid collateral, leverage (1-{max_lev}x), or mark price")
 
     notional = col * lev
-    entry_fee = notional * fee_r
-    # Positive funding: longs pay shorts; negative funding: shorts pay longs
-    funding_cost = notional * fund_hr * hrs * (D(1) if side_u == "LONG" else D(-1))
+    entry_fee = Q2(notional * fee_r)
+    funding_cost = Q2(notional * fund_hr * hrs * (D(1) if side_u == "LONG" else D(-1)))
     effective_collateral = col - entry_fee - funding_cost
-
-    # Isolated liquidation distance: Equity drops to Maintenance Margin = notional * mmr
     maint_margin = notional * mmr
     buffer_usd = effective_collateral - maint_margin
+
     if buffer_usd <= 0:
         liq_distance_pct = D(0)
         liq_price = mark
     else:
         liq_distance_pct = (buffer_usd / notional) * D(100)
-        if side_u == "LONG":
-            liq_price = max(D("0.01"), mark * (D(1) - buffer_usd / notional))
-        else:
-            liq_price = mark * (D(1) + buffer_usd / notional)
+        liq_price = (
+            max(D("0.01"), mark * (D(1) - buffer_usd / notional))
+            if side_u == "LONG"
+            else mark * (D(1) + buffer_usd / notional)
+        )
 
-    impact_bps = estimate_orderbook_impact_bps(orderbook_levels or [], notional, mark)
+    book_stats = estimate_liquidation_book_impact(exit_book_levels or [], notional, mark)
     direction = "down" if side_u == "LONG" else "up"
-    prob_info = interpolate_touch_probability(prediction_strikes or [], liq_price, direction)
-    p_liq = prob_info["prob"]  # 0..1
+    contract = select_eligible_contract(prediction_strikes or [], liq_price, mark, direction)
 
-    # Binary contract costs p_liq per $1 payout (net profit on hit = 1 - p_liq per contract)
-    # To recover cov * col net at liquidation: contracts * (1 - p_liq) = cov * col
-    target_recovery = col * cov
-    if p_liq >= D("0.95") or cov == 0:
-        hedge_contracts = D(0)
-        hedge_spend_usd = D(0)
+    funding_apr_pct = Q2(fund_hr * D(24 * 365 * 100))
+    hold_days = hrs / D(24)
+
+    # Default suppressed state if no eligible contract
+    if not contract:
+        rally_pnl = Q2(notional * D("0.10") - entry_fee - funding_cost)
+        return {
+            "symbol": symbol.upper(),
+            "side": side_u,
+            "collateral_usd": str(Q2(col)),
+            "leverage": str(Q2(lev)),
+            "max_leverage": str(Q2(max_lev)),
+            "notional_usd": str(Q2(notional)),
+            "mark_price": str(Q2(mark)),
+            "liquidation_price": str(Q2(liq_price)),
+            "liq_distance_pct": str(Q2(liq_distance_pct)),
+            "entry_fee_usd": str(entry_fee),
+            "projected_funding_usd": str(funding_cost),
+            "funding_apr_pct": str(funding_apr_pct),
+            "exit_book_impact_bps": str(book_stats["impact_bps"]),
+            "l2_fillable_pct": str(book_stats["fillable_pct"]),
+            "contract_price_prob_pct": None,
+            "horizon_mismatch_warn": False,
+            "horizon_note": "No eligible OTM prediction contract within 15% of liquidation price.",
+            "matched_prediction_contract": None,
+            "hedge_status": "NO_ELIGIBLE_CONTRACT",
+            "hedge_spend_usd": "0.00",
+            "hedge_contracts": "0",
+            "hedge_payout_if_pays_usd": "0.00",
+            "hedge_cost_pct_collateral": "0.00",
+            "add_margin_alt_liq_price": str(Q2(liq_price)),
+            "outcomes": {
+                "liq_contract_pays_pnl": str(Q2(-col)),
+                "liq_contract_misses_pnl": str(Q2(-col)),
+                "no_liq_10pct_move_pnl": str(rally_pnl),
+                "add_margin_10pct_move_pnl": str(rally_pnl),
+            },
+            "recommendation": "NO_ELIGIBLE_CONTRACT",
+        }
+
+    p_exec = Q4(D(contract["yes_prob"]))
+    contract_days = D(contract.get("days_to_expiry") or 30)
+    horizon_mismatch = bool(hold_days > 0 and contract_days > (hold_days * D(2)))
+    horizon_note = (
+        f"Horizon mismatch: {int(hrs)}h perp vs {int(contract_days)}d contract expiry ({contract.get('settlement_rule', 'external index')})."
+        if horizon_mismatch
+        else f"Horizon aligned ({int(hrs)}h perp vs {int(contract_days)}d contract)."
+    )
+
+    # Integer binary contracts (each pays $1 if YES settles, costs p_exec upfront)
+    target_net_recovery = col * cov
+    if cov == 0 or p_exec >= D("0.95"):
+        n_contracts = D(0)
     else:
-        hedge_contracts = target_recovery / (D(1) - p_liq)
-        hedge_spend_usd = hedge_contracts * p_liq
+        n_contracts = (target_net_recovery / (D(1) - p_exec)).to_integral_value(rounding=ROUND_HALF_UP)
 
-    hedge_cost_pct_col = (hedge_spend_usd / col) * D(100) if col > 0 else D(0)
-    # Waterfall at liquidation event:
-    unhedged_liq_pnl = -col
-    hedge_gross_payout = hedge_contracts
-    net_hedged_liq_pnl = unhedged_liq_pnl - hedge_spend_usd + hedge_gross_payout
-    funding_apr_pct = fund_hr * D(24 * 365 * 100)
+    hedge_spend = Q2(n_contracts * p_exec)
+    hedge_payout = Q2(n_contracts)  # $1.00 per contract
+    hedge_cost_pct = Q2((hedge_spend / col) * D(100))
 
-    # Dislocation / Risk classification
-    if p_liq >= D("0.35") and side_u == "LONG" and fund_hr > 0:
-        regime = "CROWDED_LONG_DOWNSIDE_ALERT"
-    elif p_liq >= D("0.35") and side_u == "SHORT" and fund_hr < 0:
-        regime = "CROWDED_SHORT_UPSIDE_ALERT"
-    elif p_liq >= D("0.25") or liq_distance_pct <= D(8):
-        regime = "ELEVATED_LIQ_RISK"
+    # 4-Outcome Basis-Risk Payoff Matrix (exact cent reconciliation)
+    liq_pays_pnl = Q2(-col - hedge_spend + hedge_payout)
+    liq_misses_pnl = Q2(-col - hedge_spend)  # Basis risk: Phoenix liquidates, contract does NOT settle YES
+    no_liq_rally_unhedged = Q2(notional * D("0.10") - entry_fee - funding_cost)
+    no_liq_rally_hedged = Q2(no_liq_rally_unhedged - hedge_spend)
+
+    # Alternative: Deposit the exact same hedge_spend into Phoenix isolated margin instead
+    alt_eff_col = effective_collateral + hedge_spend
+    alt_buf = alt_eff_col - maint_margin
+    if alt_buf <= 0:
+        alt_liq_px = mark
     else:
-        regime = "BALANCED_RISK"
+        alt_liq_px = (
+            max(D("0.01"), mark * (D(1) - alt_buf / notional))
+            if side_u == "LONG"
+            else mark * (D(1) + alt_buf / notional)
+        )
+
+    # Economic sanity gate: if hedge costs >35% of collateral OR contract prob >= 40%, adding margin dominates
+    if cov == 0:
+        rec = "UNHEDGED_MONITOR"
+    elif hedge_cost_pct > D(35) or p_exec >= D("0.40"):
+        rec = "ADD_MARGIN_CHEAPER"
+    elif horizon_mismatch:
+        rec = "HEDGE_WITH_BASIS_WARN"
+    else:
+        rec = "HEDGE_VIABLE"
 
     return {
         "symbol": symbol.upper(),
         "side": side_u,
         "collateral_usd": str(Q2(col)),
         "leverage": str(Q2(lev)),
+        "max_leverage": str(Q2(max_lev)),
         "notional_usd": str(Q2(notional)),
         "mark_price": str(Q2(mark)),
         "liquidation_price": str(Q2(liq_price)),
         "liq_distance_pct": str(Q2(liq_distance_pct)),
-        "entry_fee_usd": str(Q2(entry_fee)),
-        "projected_funding_usd": str(Q2(funding_cost)),
-        "funding_apr_pct": str(Q2(funding_apr_pct)),
-        "orderbook_impact_bps": str(impact_bps),
-        "implied_liq_prob_pct": str(Q2(p_liq * D(100))),
-        "prob_method": prob_info["method"],
-        "matched_prediction_contract": prob_info["source_strike"],
-        "hedge_coverage_pct": str(Q2(cov * D(100))),
-        "hedge_spend_usd": str(QDOWN2(hedge_spend_usd)),
-        "hedge_payout_if_liq_usd": str(Q2(hedge_gross_payout)),
-        "hedge_cost_pct_collateral": str(Q2(hedge_cost_pct_col)),
-        "unhedged_liq_pnl_usd": str(Q2(unhedged_liq_pnl)),
-        "net_hedged_liq_pnl_usd": str(Q2(net_hedged_liq_pnl)),
-        "risk_regime": regime,
+        "entry_fee_usd": str(entry_fee),
+        "projected_funding_usd": str(funding_cost),
+        "funding_apr_pct": str(funding_apr_pct),
+        "exit_book_impact_bps": str(book_stats["impact_bps"]),
+        "l2_fillable_pct": str(book_stats["fillable_pct"]),
+        "contract_price_prob_pct": str(Q2(p_exec * D(100))),
+        "horizon_mismatch_warn": horizon_mismatch,
+        "horizon_note": horizon_note,
+        "matched_prediction_contract": contract,
+        "hedge_status": rec,
+        "hedge_spend_usd": str(hedge_spend),
+        "hedge_contracts": str(int(n_contracts)),
+        "hedge_payout_if_pays_usd": str(hedge_payout),
+        "hedge_cost_pct_collateral": str(hedge_cost_pct),
+        "add_margin_alt_liq_price": str(Q2(alt_liq_px)),
+        "outcomes": {
+            "liq_contract_pays_pnl": str(liq_pays_pnl),
+            "liq_contract_misses_pnl": str(liq_misses_pnl),
+            "no_liq_10pct_move_pnl": str(no_liq_rally_hedged),
+            "add_margin_10pct_move_pnl": str(no_liq_rally_unhedged),
+        },
+        "recommendation": rec,
     }
